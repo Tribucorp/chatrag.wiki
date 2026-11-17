@@ -1,21 +1,26 @@
-# Roadmap (épicas actuales / abiertas)
+# Roadmap
 
-Trabajo planificado, con seguimiento como issues abiertos etiquetados
-[`roadmap`](https://github.com/Tribucorp/chatrag/issues?q=is%3Aissue+is%3Aopen+label%3Aroadmap):
+## En curso
 
-1. **[Ampliar cobertura del RAG](https://github.com/Tribucorp/chatrag/issues/6)**
-   más allá de los ~142 docs actuales (hoy solo el subconjunto evergreen de
-   servicios/trámites, de ~6.956 URLs totales del sitio).
-2. **[Automatizar enlaces de trámites específicos](https://github.com/Tribucorp/chatrag/issues/7)**
-   en la KB, en vez de agregarlos uno por uno a mano.
-3. **[Conectar GitHub↔Vercel automáticamente](https://github.com/Tribucorp/chatrag/issues/8)**
-   para la org Tribucorp (hoy el deploy es manual por CLI).
-4. **[Evaluar independencia total de credenciales](https://github.com/Tribucorp/chatrag/issues/9)**
-   respecto al proyecto *socios* (API key de ElevenLabs propia para ChatRAG).
+- **[Publicar en MarketplaceForge](https://github.com/Tribucorp/chatrag/issues/21)** — spec,
+  build e imagen protegida en `main`; demo registrada. Falta que arranque el primer build
+  (token de disparo de la plataforma) y añadirla a un plan. Ver [[Despliegue]].
+- **[Caso Dell / Ventisca TI y voz Riva](https://github.com/Tribucorp/chatrag/issues/19)** —
+  fusionado; pendiente validar la voz en una Spark dedicada (perfil completo).
 
-## Épicas pasadas (cerradas)
+## Pendiente
 
-Historial completo de construcción, una épica cerrada por hito:
-https://github.com/Tribucorp/chatrag/issues?q=is%3Aissue+is%3Aclosed+label%3A%C3%A9pica
+- Validar el stack completo del `compose.spec.yaml` en un GB10 (NIM, Milvus e ingesta
+  automática); hasta ahora se ha probado por piezas.
+- `tribu-observability` (no integrado; la traza la cubre `tribu-audit`).
+- OIDC del ecosistema en vez de solo email y contraseña (no existe aún en el SDK).
+- Recolector de munistgo.cl sobre `tribu-rag` (hoy en `legacy/`), para retirar el prototipo.
 
-Ver también: [[Home]] · [[Arquitectura]] · [[Puesta en marcha]] · [[Configuración del agente]]
+## Épicas del prototipo (ElevenLabs)
+
+[#6](https://github.com/Tribucorp/chatrag/issues/6), [#7](https://github.com/Tribucorp/chatrag/issues/7),
+[#8](https://github.com/Tribucorp/chatrag/issues/8) y [#9](https://github.com/Tribucorp/chatrag/issues/9)
+siguen abiertas pero son del prototipo (RAG de ElevenLabs, Vercel, credenciales de *socios*):
+quedan superadas por la arquitectura actual. Ver [[Historia]].
+
+Ver también: [[Home]] · [[Despliegue]]

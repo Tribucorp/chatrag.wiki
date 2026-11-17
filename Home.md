@@ -1,22 +1,33 @@
 # ChatRAG
 
-Asistente de voz conversacional con RAG, de **Tribucorp**. Este repo contiene
-el caso de uso desplegado para la **comuna de Santiago de Chile** (Ilustre
-Municipalidad de Santiago — [munistgo.cl](https://www.munistgo.cl/)).
+Asistente RAG **on-prem** de **Tribucorp** que responde con **citas verificables**: cada dato de
+la respuesta lleva el número de su fuente, y si tras filtrar por permisos no queda base, el
+asistente **se abstiene** en vez de inventar. Es el **piloto nº1 de adopción del
+[Tribu SDK](https://github.com/Tribucorp/tribu-sdk)**.
 
-Hablas con el agente por voz y te ayuda con trámites, servicios municipales,
-direcciones del municipio y el alcalde. Cuando un trámite tiene una página,
-te pasa el enlace directo como tarjeta clickeable.
+Todo corre en el equipo del cliente (Dell Pro Max GB10 / DGX Spark): modelos NVIDIA NIM para
+chat, embeddings, rerank y voz, Milvus como índice. Sin APIs cloud.
 
-## Páginas de esta wiki
+## Casos
 
-- [[Arquitectura]]
-- [[Puesta en marcha]]
-- [[Configuración del agente]]
-- [[Roadmap]]
+- **Ventisca TI** (demo, empresa ficticia): partner de soporte de servidores Dell PowerEdge.
+  Documentación pública de Dell citada desde dell.com + base interna de soporte y comercial con
+  permisos por rol. Es el caso que se instala por defecto.
+- **Comuna de Santiago** (origen del proyecto): trámites y servicios de munistgo.cl.
+
+## Páginas
+
+- [[Arquitectura]] — piezas, flujo de una consulta, módulos del SDK.
+- [[Puesta en marcha]] — desarrollo local y tests.
+- [[Despliegue]] — MarketplaceForge, DGX Spark por SSH y entrega directa protegida.
+- [[Administración]] — cuentas y roles, panel `/admin`, tema, corpus.
+- [[Licencias]] — imagen protegida y licencia por host.
+- [[Roadmap]] — qué está abierto.
+- [[Historia]] — el prototipo con ElevenLabs que precedió a esto.
 
 ## Enlaces
 
-- **Producción:** https://asistente-voz-chile.vercel.app
 - **Repo:** https://github.com/Tribucorp/chatrag
-- **Issues (épicas pasadas y actuales):** https://github.com/Tribucorp/chatrag/issues
+- **Issues:** https://github.com/Tribucorp/chatrag/issues
+- **Constitución del repo:** `CLAUDE.md` (gana sobre cualquier otra doc)
+- **Negocio** (plan, mercado, VPack): `01_PRODUCTOS/FORGE/40_CHATRAG/`

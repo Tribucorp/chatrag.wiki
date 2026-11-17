@@ -1,45 +1,55 @@
-# Puesta en marcha
+# Puesta en marcha (desarrollo local)
+
+Requisitos: Node 22+, `uv`, Rust (`cargo`, para los módulos nativos del SDK), acceso de lectura a
+`Tribucorp/tribu-sdk` y a los paquetes npm de la organización.
 
 ```bash
+# Variables: .env.example lleva las del frontend y las del backend (CHATRAG_*, comentadas).
+cp .env.example .env.local
+
+# Frontend — @tribu/auth sale de GitHub Packages (privado)
+export NODE_AUTH_TOKEN=$(gh auth token)   # token con read:packages
 npm install
+npm run dev                               # http://localhost:3000
 
-# 1. Crea/actualiza el agente municipal en ElevenLabs (escribe el agent_id en .env)
-npm run agent:create        # crear nuevo  |  agent:update si ya existe
-
-# 2. (Opcional) Sube la base de conocimiento base (carpeta /knowledge)
-npm run kb:upload
-
-# 3. Rastrea munistgo.cl e ingiere páginas de servicios/trámites al RAG
-npm run kb:crawl            # SITE_MAX=140 por defecto
-
-# 4. Arranca el front
-npm run dev                 # http://localhost:3000
+# Backend — instala los tribu-* desde git (tag fijada en backend/pyproject.toml)
+gh auth setup-git
+cd backend
+uv sync
+uv run uvicorn chatrag_api.app:create_app --factory --reload --port 8080
 ```
 
-> La `ELEVENLABS_API_KEY` se reutiliza de la cuenta del proyecto *socios*
-> (en `.env`, **no** versionado). El agente municipal es **independiente** del
-> agente X9 de socios. Ver [[Roadmap]] para la evaluación de independencia total.
+Sin NIM ni Milvus la api arranca igual (los construye en segundo plano con reintentos), pero
+`/query` responde 503 «arrancando». Para desarrollar sin GPU, los tests inyectan dobles:
+`create_app(retriever=..., generator=...)`.
 
-## Personalizar
+## Tests
 
-- **Más páginas del sitio al RAG:** `SITE_MAX=300 npm run kb:crawl`
-  (o `SITEMAP=https://otro-sitio.cl/wp-sitemap.xml npm run kb:crawl`).
-- **Añadir un enlace de trámite concreto:** crea un documento de texto en la KB
-  que mapee el trámite a su URL, vincúlalo al agente e indéxalo (ver el patrón
-  de "pago de multas").
-- **Prompt / voz / identidad:** edita `scripts/create-agent.ts` y corre
-  `npm run agent:update`.
-- Los cambios de agente/RAG son **server-side** (no requieren redeploy del front).
-  Cambios de front: `vercel deploy --prod --yes --scope tribucorp`.
+```bash
+cd backend
+uv run pytest -q                 # unitarios
+uv run pytest -m "" -q           # + integración con el SDK real
+uv run ruff check . && uv run mypy --strict src
+cd .. && npm test && npm run lint && npx tsc --noEmit
+```
 
-## Notas
+La CI (`.github/workflows/ci.yml`) hace lo mismo en cada PR: backend con el SDK real (secret
+`TRIBU_SDK_PAT`) y Postgres efímero para `tribu-audit`; frontend con `npm ci`, lint, vitest y
+`next build`.
 
-- "Toda la web" de munistgo.cl son ~6.956 URLs (mayormente noticias antiguas);
-  el crawler ingiere el subconjunto evergreen de servicios/trámites para mantener
-  el RAG útil y dentro de los límites de la cuenta. El tope y los filtros son
-  configurables.
-- La conexión automática GitHub↔Vercel requiere instalar la app de Vercel en la
-  organización **Tribucorp** de GitHub (paso manual de una vez). Mientras tanto,
-  el deploy se hace por CLI.
+## Variables más usadas
 
-Ver también: [[Home]] · [[Arquitectura]] · [[Configuración del agente]] · [[Roadmap]]
+| Variable | Dónde | Para qué |
+|---|---|---|
+| `CHATRAG_API_URL` | app | URL de la api (server-only) |
+| `CHATRAG_SERVICE_BEARER_TOKEN` | app + api | El BFF es el único que declara identidad |
+| `CHATRAG_ADMIN_TOKEN` | app + api | Bearer de `/admin/*`; lo pone el BFF, nunca el navegador |
+| `CHATRAG_AUTH_SECRET` | app | Secreto de sesión (obligatorio, sin default) |
+| `CHATRAG_AUTH_DEMO_SEED` | app | `1` crea las cuentas demo de contraseña pública |
+| `CHATRAG_SECRETS_DIR` | app + api | Secretos de primer arranque (si no hay variables) |
+| `CHATRAG_VOICE_ENABLED` | app + api | Voz Riva, apagada por defecto |
+| `CHATRAG_MILVUS_URI`, `CHATRAG_NIM_*_URL` | api | Milvus y NIM on-prem |
+| `CHATRAG_EGRESS_HOSTS` | api | Allowlist de salida de `tribu-http` |
+| `CHATRAG_AUDIT_DATABASE_URL`, `CHATRAG_AUDIT_CHAIN_KEY` | api | Traza WORM (opcional) |
+
+Ver también: [[Home]] · [[Arquitectura]] · [[Despliegue]]
