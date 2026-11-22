@@ -23,7 +23,9 @@ y `deploy/marketplaceforge/` (README y `preparar_build.sh`, que construye los 7 
   reutilizable de `Tribucorp/sparkhub` construye en ARM64, escanea (grype), firma (cosign) y
   publica en Harbor. **No se lanza a mano**: el `build_id` lo crea la API.
 - **Imágenes:** `app` (frontend) y `api` (protegida sin puerta) propias; `etcd` y `milvus`
-  replicadas por digest; los 5 NIM (chat Nemotron Nano 9B, embed, rerank, Magpie TTS, Parakeet
+  replicadas por digest (Milvus standalone con **almacenamiento local, sin MinIO**: las imágenes
+  comunitarias de MinIO ya no se publican, así que el compose de Milvus de `tribu-rag`, que lo
+  usa, no se despliega tal cual); los 5 NIM (chat Nemotron Nano 9B, embed, rerank, Magpie TTS, Parakeet
   ASR) los descarga el equipo con la clave NGC del partner.
 - **Memoria:** ~89 GB de los 121 GB del GB10 con voz. La primera vez cada NIM descarga su
   modelo (20-30 min).
@@ -32,9 +34,13 @@ y `deploy/marketplaceforge/` (README y `preparar_build.sh`, que construye los 7 
 - **Variables del partner (portal):** `CHATRAG_AUTH_DEMO_SEED` (`0` para un cliente real),
   `CHATRAG_VOICE_ENABLED`, `CHATRAG_AUTH_PROTOCOL` (`https` con TLS delante),
   `CHATRAG_ALLOWED_HOSTS`.
-- **Estado (17-nov-2026):** demo `chatrag` registrada y webhook activo. El primer push a `main`
-  creó el build pero el run de `build.yml` no arrancó: pendiente de confirmar que el token de
-  disparo de la plataforma tiene acceso al repo. Aún no está en ningún plan.
+- **Estado (22-nov-2026):** demo `chatrag` registrada y webhook activo. El push de `9c50d41` a
+  `main` (17-nov) creó el build `01a1e75f…`, pero la API lo marcó `failed`: `workflow_dispatch`
+  devolvió **404** de GitHub (log de `/ecs/sparkhub-api`). `build.yml` existe en `main`, así que
+  el 404 es el de «sin acceso»: el PAT `GITHUB_BUILD_DISPATCH_TOKEN` (secreto
+  `sparkhub/github-build-dispatch-token`) no tiene acceso a `Tribucorp/chatrag` (con showrunforge y
+  metropolis_vlm sí dispara bien). Arreglo: añadir el repo al token en GitHub y hacer un
+  push nuevo a `main`. Aún no está en ningún plan.
 
 ## DGX Spark por SSH
 

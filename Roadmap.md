@@ -3,8 +3,9 @@
 ## En curso
 
 - **[Publicar en MarketplaceForge](https://github.com/Tribucorp/chatrag/issues/21)** — spec,
-  build e imagen protegida en `main`; demo registrada. Falta que arranque el primer build
-  (token de disparo de la plataforma) y añadirla a un plan. Ver [[Despliegue]].
+  build e imagen protegida en `main`; demo registrada. El primer build falló con 404 en
+  `workflow_dispatch`: falta dar acceso al repo al PAT de disparo de la plataforma; después,
+  añadirla a un plan. Ver [[Despliegue]].
 - **[Caso Dell / Ventisca TI y voz Riva](https://github.com/Tribucorp/chatrag/issues/19)** —
   fusionado; pendiente validar la voz en una Spark dedicada (perfil completo).
 
@@ -20,7 +21,7 @@
 
 [#6](https://github.com/Tribucorp/chatrag/issues/6), [#7](https://github.com/Tribucorp/chatrag/issues/7),
 [#8](https://github.com/Tribucorp/chatrag/issues/8) y [#9](https://github.com/Tribucorp/chatrag/issues/9)
-siguen abiertas pero son del prototipo (RAG de ElevenLabs, Vercel, credenciales de *socios*):
-quedan superadas por la arquitectura actual. Ver [[Historia]].
+eran del prototipo (RAG de ElevenLabs, Vercel, credenciales de *socios*) y se cerraron el
+22-nov-2026 como superadas por la arquitectura actual. Ver [[Historia]].
 
 Ver también: [[Home]] · [[Despliegue]]
